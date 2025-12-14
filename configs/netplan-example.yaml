@@ -1,0 +1,30 @@
+# Netplan Configuration Example
+# Ethernet as primary, WiFi as automatic fallback
+#
+# Location: /etc/netplan/01-network-config.yaml
+# Apply with: sudo netplan apply
+#
+# Note: Replace interface names (enp8s0, wlo1) with your actual interfaces
+#       Run 'ip a' to find your interface names
+
+network:
+  version: 2
+  renderer: networkd
+  
+  ethernets:
+    enp8s0:  # Replace with your ethernet interface name
+      dhcp4: true
+      routes:
+        - to: default
+          metric: 100  # Lower metric = higher priority
+  
+  wifis:
+    wlo1:  # Replace with your wifi interface name
+      dhcp4: true
+      optional: true  # Don't wait for WiFi during boot
+      routes:
+        - to: default
+          metric: 200  # Higher metric = fallback only
+      access-points:
+        "YourSSID":
+          password: "your-wifi-password"
